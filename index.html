@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulário com Data Atual</title>
+</head>
+<body>
+
+  <h2>Formulário</h2>
+
+  <form>
+    <label for="nome">Nome:</label><br>
+    <input type="text" id="nome" name="nome"><br><br>
+
+    <label for="data">Data:</label><br>
+    <input type="date" id="data" name="data"><br><br>
+
+    <input type="submit" value="Enviar">
+  </form>
+
+  <script>
+    // Pega a data atual
+    const hoje = new Date();
+
+    // Formata para YYYY-MM-DD (formato aceito pelo input date)
+    const ano = hoje.getFullYear();
+    const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+    const dia = String(hoje.getDate()).padStart(2, '0');
+
+    const dataFormatada = `${ano}-${mes}-${dia}`;
+
+    // Define no campo
+    document.getElementById('data').value = dataFormatada;
+  </script>
+
+</body>
+</html>
